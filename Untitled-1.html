@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Editor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Image Editor</h1>
+            <p>By MOUATACIM Ilias</p>
+        </header>
+
+        <div class="editor-container">
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <div class="tool-group">
+                    <h3>File</h3>
+                    <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                    <button class="btn primary" onclick="document.getElementById('imageInput').click()">
+                        Upload Image
+                    </button>
+                    <button class="btn" id="downloadBtn">Download</button>
+                </div>
+
+                <div class="tool-group">
+                    <h3>Adjustments</h3>
+                    <div class="slider-group">
+                        <label for="brightness">Brightness</label>
+                        <input type="range" id="brightness" min="-100" max="100" value="0">
+                        <span id="brightnessValue">0</span>
+                    </div>
+                    <div class="slider-group">
+                        <label for="contrast">Contrast</label>
+                        <input type="range" id="contrast" min="-100" max="100" value="0">
+                        <span id="contrastValue">0</span>
+                    </div>
+                    <div class="slider-group">
+                        <label for="saturation">Saturation</label>
+                        <input type="range" id="saturation" min="-100" max="100" value="0">
+                        <span id="saturationValue">0</span>
+                    </div>
+                    <div class="slider-group">
+                        <label for="hue">Hue</label>
+                        <input type="range" id="hue" min="-180" max="180" value="0">
+                        <span id="hueValue">0</span>
+                    </div>
+                </div>
+
+                <div class="tool-group">
+                    <h3>Filters</h3>
+                    <button class="btn filter-btn" data-filter="grayscale">Grayscale</button>
+                    <button class="btn filter-btn" data-filter="sepia">Sepia</button>
+                    <button class="btn filter-btn" data-filter="blur">Blur</button>
+                    <button class="btn filter-btn" data-filter="vintage">Vintage</button>
+                    <button class="btn filter-btn" data-filter="cold">Cold</button>
+                    <button class="btn filter-btn" data-filter="warm">Warm</button>
+                    <!-- Add these buttons after the existing filter buttons -->
+<input type="file" id="lutInput" accept=".cube,.3dl" style="display: none;">
+<button class="btn" onclick="document.getElementById('lutInput').click()">Load LUT</button>
+<button class="btn filter-btn" data-filter="hdr">HDR Effect</button>
+<button class="btn filter-btn" data-filter="glitch">Glitch</button>
+<button class="btn filter-btn" data-filter="pixelate">Pixelate</button>
+<button class="btn filter-btn" data-filter="mosaic">Mosaic</button>
+<button class="btn filter-btn" data-filter="bokeh">Bokeh Blur</button>
+<button class="btn filter-btn" data-filter="beautify">Face Beautify</button>
+                </div>
+
+                <div class="tool-group">
+                    <h3>Transform</h3>
+                    <button class="btn" id="rotateLeft">Rotate Left</button>
+                    <button class="btn" id="rotateRight">Rotate Right</button>
+                    <button class="btn" id="flipHorizontal">Flip H</button>
+                    <button class="btn" id="flipVertical">Flip V</button>
+                </div>
+                <div class="tool-group">
+    <h3>Crop & Resize</h3>
+    <button class="btn" id="cropBtn">Enable Crop</button>
+    <div class="slider-group">
+        <label for="cropAspect">Aspect Ratio</label>
+        <select id="cropAspect">
+            <option value="free">Free</option>
+            <option value="1:1">1:1 (Square)</option>
+            <option value="16:9">16:9 (Widescreen)</option>
+            <option value="4:3">4:3 (Standard)</option>
+            <option value="3:2">3:2 (Photo)</option>
+        </select>
+    </div>
+    <button class="btn" id="applyCropBtn" style="display: none;">Apply Crop</button>
+</div>
+<div class="tool-group">
+    <h3>Draw & Annotate</h3>
+    <button class="btn" id="brushBtn">Brush</button>
+    <button class="btn" id="textBtn">Add Text</button>
+    <button class="btn" id="arrowBtn">Arrow</button>
+    <button class="btn" id="rectangleBtn">Rectangle</button>
+    <button class="btn" id="circleBtn">Circle</button>
+    <div class="slider-group">
+        <label for="brushSize">Brush Size</label>
+        <input type="range" id="brushSize" min="1" max="50" value="5">
+        <span id="brushSizeValue">5</span>
+    </div>
+    <input type="color" id="drawColor" value="#ff0000">
+</div>
+<div class="tool-group">
+    <h3>Advanced Editing</h3>
+    <button class="btn" id="backgroundRemovalBtn">Remove Background</button>
+    <button class="btn" id="redEyeBtn">Red-Eye Removal</button>
+    <button class="btn" id="cloneStampBtn">Clone Stamp</button>
+    <button class="btn" id="spotHealingBtn">Spot Healing</button>
+    <div class="slider-group">
+        <label for="tolerance">Color Tolerance</label>
+        <input type="range" id="tolerance" min="0" max="100" value="20">
+        <span id="toleranceValue">20</span>
+    </div>
+</div>
+
+                <div class="tool-group">
+                    <h3>Quality Enhancement</h3>
+                    <button class="btn enhance-btn" id="sharpenBtn">Sharpen</button>
+                    <button class="btn enhance-btn" id="denoiseBtn">Reduce Noise</button>
+                    <button class="btn enhance-btn" id="enhanceBtn">Auto Enhance</button>
+                    <button class="btn enhance-btn" id="upscaleBtn">Upscale 2x</button>
+                    <div class="slider-group">
+                        <label for="sharpness">Sharpness</label>
+                        <input type="range" id="sharpness" min="0" max="100" value="0">
+                        <span id="sharpnessValue">0</span>
+                    </div>
+                </div>
+
+                <div class="tool-group">
+                    <h3>Actions</h3>
+                    <button class="btn" id="resetBtn">Reset All</button>
+                    <button class="btn" id="undoBtn">Undo</button>
+                </div>
+            </div>
+
+            <!-- Canvas Area -->
+            <div class="canvas-area">
+                <div class="canvas-container">
+                    <canvas id="imageCanvas"></canvas>
+                    <div class="upload-placeholder" id="uploadPlaceholder">
+                        <div class="upload-icon">📷</div>
+                        <h3>Upload an image to start editing</h3>
+                        <p>Drag and drop or click to select</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Image Info Panel -->
+        <div class="info-panel" id="infoPanel" style="display: none;">
+            <h3>Image Information</h3>
+            <div class="info-item">
+                <span>Dimensions:</span>
+                <span id="imageDimensions">-</span>
+            </div>
+            <div class="info-item">
+                <span>File Size:</span>
+                <span id="imageSize">-</span>
+            </div>
+            <div class="info-item">
+                <span>Format:</span>
+                <span id="imageFormat">-</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+<!-- CSS (styles.css) -->
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    color: white;
+}
+
+.header h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.editor-container {
+    display: flex;
+    gap: 20px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    overflow: hidden;
+    min-height: 600px;
+}
+
+.toolbar {
+    width: 300px;
+    background: #f8f9fa;
+    padding: 20px;
+    border-right: 1px solid #e9ecef;
+    overflow-y: auto;
+}
+
+.tool-group {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.tool-group:last-child {
+    border-bottom: none;
+}
+
+.tool-group h3 {
+    color: #495057;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.btn {
+    display: block;
+    width: 100%;
+    padding: 10px 15px;
+    margin-bottom: 8px;
+    border: none;
+    border-radius: 8px;
+    background: #6c757d;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background: #5a6268;
+    transform: translateY(-1px);
+}
+
+.btn.primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.btn.primary:hover {
+    background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+}
+
+.enhance-btn.active {
+    background: #17a2b8;
+}
+
+.enhance-btn.processing {
+    background: #ffc107;
+    color: #212529;
+}
+
+.filter-btn.active {
+    background: #28a745;
+}
+
+.slider-group {
+    margin-bottom: 15px;
+}
+
+.slider-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #495057;
+}
+
+.slider-group input[type="range"] {
+    width: 100%;
+    margin-bottom: 5px;
+}
+
+.slider-group span {
+    display: inline-block;
+    background: #e9ecef;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.canvas-area {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f9fa;
+}
+
+.canvas-container {
+    position: relative;
+    max-width: 100%;
+    max-height: 100%;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+#imageCanvas {
+    display: none;
+    max-width: 800px;
+    max-height: 600px;
+    border-radius: 10px;
+}
+
+.upload-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px;
+    border: 3px dashed #dee2e6;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 400px;
+    min-height: 300px;
+}
+
+.upload-placeholder:hover {
+    border-color: #667eea;
+    background: #f8f9ff;
+}
+
+.upload-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    opacity: 0.7;
+}
+
+.upload-placeholder h3 {
+    color: #495057;
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+}
+
+.upload-placeholder p {
+    color: #6c757d;
+    font-size: 1rem;
+}
+
+.info-panel {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    min-width: 250px;
+}
+
+.info-panel h3 {
+    margin-bottom: 15px;
+    color: #495057;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.info-item span:first-child {
+    font-weight: 500;
+    color: #495057;
+}
+
+.info-item span:last-child {
+    color: #6c757d;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .editor-container {
+        flex-direction: column;
+    }
+    
+    .toolbar {
+        width: 100%;
+        order: 2;
+    }
+    
+    .canvas-area {
+        order: 1;
+        min-height: 400px;
+    }
+    
+    .upload-placeholder {
+        min-width: 300px;
+        min-height: 250px;
+        padding: 40px 20px;
+    }
+    
+    .info-panel {
+        position: relative;
+        bottom: auto;
+        right: auto;
+        margin-top: 20px;
+    }
+}
+
+/* Custom scrollbar */
+.toolbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.toolbar::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.toolbar::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.toolbar::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Loading animation */
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+.loading {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.tool-group select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.tool-group input[type="color"] {
+    width: 100%;
+    height: 40px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+.crop-overlay {
+    position: absolute;
+    border: 2px dashed #667eea;
+    background: rgba(102, 126, 234, 0.1);
+    pointer-events: none;
+}
+
+.drawing-cursor {
+    cursor: crosshair !important;
+}
+
+.active-tool {
+    background: #28a745 !important;
+}
+</style>
+
+<!-- JavaScript (script.js) -->
+<script>
+class ImageEditor {
+    constructor() {
+        this.canvas = document.getElementById('imageCanvas');
+        this.ctx = this.canvas.getContext('2d');
+        this.originalImageData = null;
+        this.currentImageData = null;
+        this.history = [];
+        this.historyIndex = -1;
+        this.filters = {
+            brightness: 0,
+            contrast: 0,
+            saturation: 0,
+            hue: 0,
+            sharpness: 0,
+            grayscale: false,
+            sepia: false,
+            blur: false,
+            vintage: false,
+            cold: false,
+            warm: false,
+            hdr: false,
+            glitch: false,
+            pixelate: false,
+            mosaic: false,
+            bokeh: false,
+            beautify: false,
+            customLut: null
+        };
+        this.transform = {
+            rotation: 0,
+            flipH: false,
+            flipV: false,
+            
+        };
+        this.drawingMode = false;
+        this.cropMode = false;
+        this.cropRect = null;
+        this.currentTool = null;
+        this.isDrawing = false;
+        this.lastX = 0;
+        this.lastY = 0;
+        
+        this.initializeEventListeners();
+        this.setupDragAndDrop();
+    }
+
+    initializeEventListeners() {
+        // File input
+        document.getElementById('imageInput').addEventListener('change', (e) => {
+            this.loadImage(e.target.files[0]);
+        });
+
+        // Download button
+        document.getElementById('downloadBtn').addEventListener('click', () => {
+            this.downloadImage();
+        });
+
+        // Sliders
+        const sliders = ['brightness', 'contrast', 'saturation', 'hue', 'sharpness'];
+        sliders.forEach(slider => {
+            const element = document.getElementById(slider);
+            const valueDisplay = document.getElementById(slider + 'Value');
+            
+            element.addEventListener('input', (e) => {
+                this.filters[slider] = parseInt(e.target.value);
+                valueDisplay.textContent = e.target.value;
+                this.applyFilters();
+            });
+        });
+
+        // Filter buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const filter = e.target.dataset.filter;
+                this.toggleFilter(filter);
+                e.target.classList.toggle('active');
+            });
+        });
+
+        // Transform buttons
+        document.getElementById('rotateLeft').addEventListener('click', () => {
+            this.rotateImage(-90);
+        });
+
+        document.getElementById('rotateRight').addEventListener('click', () => {
+            this.rotateImage(90);
+        });
+
+        document.getElementById('flipHorizontal').addEventListener('click', () => {
+            this.flipImage('horizontal');
+        });
+
+        document.getElementById('flipVertical').addEventListener('click', () => {
+            this.flipImage('vertical');
+        });
+
+        // Reset and Undo
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            this.resetAll();
+        });
+
+        document.getElementById('undoBtn').addEventListener('click', () => {
+            this.undo();
+        });
+
+        // Quality Enhancement buttons
+        document.getElementById('sharpenBtn').addEventListener('click', () => {
+            this.applySharpen();
+        });
+
+        document.getElementById('denoiseBtn').addEventListener('click', () => {
+            this.applyDenoise();
+        });
+
+        document.getElementById('enhanceBtn').addEventListener('click', () => {
+            this.autoEnhance();
+        });
+
+        document.getElementById('upscaleBtn').addEventListener('click', () => {
+            this.upscaleImage();
+        });
+        // Crop functionality
+document.getElementById('cropBtn').addEventListener('click', () => {
+    this.toggleCropMode();
+});
+
+document.getElementById('applyCropBtn').addEventListener('click', () => {
+    this.applyCrop();
+});
+
+// Drawing tools
+document.getElementById('brushBtn').addEventListener('click', () => {
+    this.setDrawingTool('brush');
+});
+
+document.getElementById('textBtn').addEventListener('click', () => {
+    this.addText();
+});
+
+// Background removal
+document.getElementById('backgroundRemovalBtn').addEventListener('click', () => {
+    this.removeBackground();
+});
+
+// Red-eye removal
+document.getElementById('redEyeBtn').addEventListener('click', () => {
+    this.setDrawingTool('redEye');
+});
+
+// Clone stamp
+document.getElementById('cloneStampBtn').addEventListener('click', () => {
+    this.setDrawingTool('cloneStamp');
+});
+
+// LUT upload
+document.getElementById('lutInput').addEventListener('change', (e) => {
+    this.loadLUT(e.target.files[0]);
+});
+
+// Canvas mouse events for drawing/editing
+this.canvas.addEventListener('mousedown', (e) => {
+    this.handleMouseDown(e);
+});
+
+this.canvas.addEventListener('mousemove', (e) => {
+    this.handleMouseMove(e);
+});
+
+this.canvas.addEventListener('mouseup', () => {
+    this.handleMouseUp();
+});
+    }
+
+    setupDragAndDrop() {
+        const placeholder = document.getElementById('uploadPlaceholder');
+        
+        placeholder.addEventListener('click', () => {
+            document.getElementById('imageInput').click();
+        });
+
+        placeholder.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            placeholder.style.borderColor = '#667eea';
+            placeholder.style.background = '#f0f4ff';
+        });
+
+        placeholder.addEventListener('dragleave', () => {
+            placeholder.style.borderColor = '#dee2e6';
+            placeholder.style.background = 'transparent';
+        });
+
+        placeholder.addEventListener('drop', (e) => {
+            e.preventDefault();
+            placeholder.style.borderColor = '#dee2e6';
+            placeholder.style.background = 'transparent';
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0 && files[0].type.startsWith('image/')) {
+                this.loadImage(files[0]);
+            }
+        });
+    }
+
+    loadImage(file) {
+        if (!file || !file.type.startsWith('image/')) {
+            alert('Please select a valid image file.');
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => {
+                this.setupCanvas(img);
+                this.originalImageData = this.ctx.getImageData(0, 0, this.canvas.width, this.canvas.height);
+                this.saveToHistory();
+                this.showImageInfo(file, img);
+                
+                // Hide placeholder and show canvas
+                document.getElementById('uploadPlaceholder').style.display = 'none';
+                this.canvas.style.display = 'block';
+                document.getElementById('infoPanel').style.display = 'block';
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    setupCanvas(img) {
+        // Calculate canvas size while maintaining aspect ratio
+        const maxWidth = 800;
+        const maxHeight = 600;
+        
+        let { width, height } = img;
+        
+        if (width > maxWidth || height > maxHeight) {
+            const ratio = Math.min(maxWidth / width, maxHeight / height);
+            width *= ratio;
+            height *= ratio;
+        }
+
+        this.canvas.width = width;
+        this.canvas.height = height;
+        this.ctx.drawImage(img, 0, 0, width, height);
+    }
+
+    applyFilters() {
+        if (!this.originalImageData) return;
+
+        // Reset to original
+        this.ctx.putImageData(this.originalImageData, 0, 0);
+
+        // Apply CSS filters
+        let filterString = '';
+        
+        if (this.filters.brightness !== 0) {
+            filterString += `brightness(${100 + this.filters.brightness}%) `;
+        }
+        
+        if (this.filters.contrast !== 0) {
+            filterString += `contrast(${100 + this.filters.contrast}%) `;
+        }
+        
+        if (this.filters.saturation !== 0) {
+            filterString += `saturate(${100 + this.filters.saturation}%) `;
+        }
+        
+        if (this.filters.hue !== 0) {
+            filterString += `hue-rotate(${this.filters.hue}deg) `;
+        }
+
+        if (this.filters.grayscale) {
+            filterString += 'grayscale(100%) ';
+        }
+        
+        if (this.filters.sepia) {
+            filterString += 'sepia(100%) ';
+        }
+        
+        if (this.filters.blur) {
+            filterString += 'blur(2px) ';
+        }
+        
+        if (this.filters.vintage) {
+            filterString += 'sepia(50%) contrast(120%) brightness(90%) ';
+        }
+        
+        if (this.filters.cold) {
+            filterString += 'hue-rotate(240deg) saturate(120%) ';
+        }
+        
+        if (this.filters.warm) {
+            filterString += 'hue-rotate(20deg) saturate(120%) contrast(110%) ';
+        }
+        if (this.filters.warm) {
+    filterString += 'hue-rotate(20deg) saturate(120%) contrast(110%) ';
+}
+
+// Advanced filters
+if (this.filters.hdr || this.filters.glitch || this.filters.pixelate) {
+    // Apply these after CSS filters
+    setTimeout(() => {
+        if (this.filters.hdr) this.applyAdvancedFilter('hdr');
+        if (this.filters.glitch) this.applyAdvancedFilter('glitch');
+        if (this.filters.pixelate) this.applyAdvancedFilter('pixelate');
+    }, 10);
+}
+
+if (this.filters.beautify) {
+    filterString += 'blur(0.3px) brightness(105%) contrast(105%) ';
+}
+
+        // Apply sharpness
+        if (this.filters.sharpness > 0) {
+            filterString += `contrast(${100 + this.filters.sharpness / 2}%) `;
+        }
+
+        this.canvas.style.filter = filterString;
+    }
+
+    toggleFilter(filterName) {
+        // Reset other preset filters
+        if (['grayscale', 'sepia', 'blur', 'vintage', 'cold', 'warm', 'hdr', 'glitch', 'pixelate', 'mosaic', 'bokeh', 'beautify'].includes(filterName)) {
+            ['grayscale', 'sepia', 'blur', 'vintage', 'cold', 'warm', 'hdr', 'glitch', 'pixelate', 'mosaic', 'bokeh', 'beautify'].forEach(f => {
+                if (f !== filterName) {
+                    this.filters[f] = false;
+                    document.querySelector(`[data-filter="${f}"]`).classList.remove('active');
+                }
+            });
+        }
+        
+        this.filters[filterName] = !this.filters[filterName];
+        this.applyFilters();
+    }
+
+    toggleCropMode() {
+        this.cropMode = !this.cropMode;
+        const btn = document.getElementById('cropBtn');
+        const applyBtn = document.getElementById('applyCropBtn');
+        
+        if (this.cropMode) {
+            btn.textContent = 'Cancel Crop';
+            btn.classList.add('active');
+            applyBtn.style.display = 'block';
+            this.canvas.style.cursor = 'crosshair';
+        } else {
+            btn.textContent = 'Enable Crop';
+            btn.classList.remove('active');
+            applyBtn.style.display = 'none';
+            this.canvas.style.cursor = 'default';
+            this.cropRect = null;
+        }
+    }
+
+    setDrawingTool(tool) {
+        this.currentTool = tool;
+        this.drawingMode = true;
+        
+        // Update UI to show active tool
+        document.querySelectorAll('.tool-group button').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        
+        if (tool === 'brush') {
+            document.getElementById('brushBtn').classList.add('active');
+            this.canvas.style.cursor = 'crosshair';
+        } else if (tool === 'redEye') {
+            document.getElementById('redEyeBtn').classList.add('active');
+            this.canvas.style.cursor = 'pointer';
+        } else if (tool === 'cloneStamp') {
+            document.getElementById('cloneStampBtn').classList.add('active');
+            this.canvas.style.cursor = 'copy';
+        }
+    }
+
+    handleMouseDown(e) {
+        if (!this.originalImageData) return;
+        
+        const rect = this.canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        if (this.cropMode) {
+            this.startCrop(x, y);
+        } else if (this.drawingMode && this.currentTool === 'brush') {
+            this.isDrawing = true;
+            this.lastX = x;
+            this.lastY = y;
+        } else if (this.currentTool === 'redEye') {
+            this.removeRedEye(x, y);
+        }
+    }
+
+    handleMouseMove(e) {
+        if (!this.isDrawing || !this.drawingMode) return;
+        
+        const rect = this.canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        if (this.currentTool === 'brush') {
+            this.drawBrush(this.lastX, this.lastY, x, y);
+            this.lastX = x;
+            this.lastY = y;
+        }
+    }
+
+    handleMouseUp() {
+        this.isDrawing = false;
+        if (this.drawingMode) {
+            this.saveToHistory();
+        }
+    }
+
+    drawBrush(x1, y1, x2, y2) {
+        const brushSize = document.getElementById('brushSize').value;
+        const color = document.getElementById('drawColor').value;
+        
+        this.ctx.globalCompositeOperation = 'source-over';
+        this.ctx.strokeStyle = color;
+        this.ctx.lineWidth = brushSize;
+        this.ctx.lineCap = 'round';
+        this.ctx.lineJoin = 'round';
+        
+        this.ctx.beginPath();
+        this.ctx.moveTo(x1, y1);
+        this.ctx.lineTo(x2, y2);
+        this.ctx.stroke();
+    }
+
+   removeBackground() {
+    if (!this.originalImageData) return;
+    
+    const btn = document.getElementById('backgroundRemovalBtn');
+    btn.textContent = 'Click Background';
+    btn.classList.add('processing');
+    
+    // Store original state and selection mask
+    const originalData = this.ctx.getImageData(0, 0, this.canvas.width, this.canvas.height);
+    let selectionMask = new Array(this.canvas.width * this.canvas.height).fill(false);
+    let targetColor = null;
+    let isDrawing = false;
+    let lastX = 0, lastY = 0;
+    
+    // Set up mouse handlers
+    const mouseDownHandler = (e) => {
+        const rect = this.canvas.getBoundingClientRect();
+        const x = Math.floor(e.clientX - rect.left);
+        const y = Math.floor(e.clientY - rect.top);
+        
+        if (!targetColor) {
+            // First click - select background color
+            const data = originalData.data;
+            const index = (y * this.canvas.width + x) * 4;
+            targetColor = {
+                r: data[index],
+                g: data[index + 1],
+                b: data[index + 2]
+            };
+            
+            // Auto-select all similar colors
+            this.selectSimilarColors(originalData.data, targetColor, selectionMask);
+            this.updateSelectionPreview(originalData, selectionMask);
+            
+           btn.textContent = 'Left-click to unselect | Right-click to select | Enter to confirm';
+        } else {
+            // Start brush selection/deselection
+            isDrawing = true;
+            lastX = x;
+            lastY = y;
+            
+            if (e.button === 2 || e.ctrlKey) {
+    // Right-click to select more
+    this.brushSelect(x, y, originalData.data, targetColor, selectionMask);
+} else {
+    // Left-click to unselect
+    this.brushUnselect(x, y, selectionMask);
+}
+            this.updateSelectionPreview(originalData, selectionMask);
+        }
+    };
+    
+    const mouseMoveHandler = (e) => {
+        if (!isDrawing || !targetColor) return;
+        
+        const rect = this.canvas.getBoundingClientRect();
+        const x = Math.floor(e.clientX - rect.left);
+        const y = Math.floor(e.clientY - rect.top);
+        
+        // Draw line from last position to current
+        this.drawBrushLine(lastX, lastY, x, y, originalData.data, targetColor, selectionMask, e.button === 2 || e.ctrlKey);
+        this.updateSelectionPreview(originalData, selectionMask);
+        
+        lastX = x;
+        lastY = y;
+    };
+    
+    const mouseUpHandler = () => {
+        isDrawing = false;
+    };
+    
+    // Keyboard listener for confirmation
+    const keyHandler = (e) => {
+        if (e.key === 'Enter' && targetColor) {
+            this.confirmBackgroundRemoval(originalData, selectionMask, mouseDownHandler, mouseMoveHandler, mouseUpHandler, keyHandler, contextHandler);
+            btn.textContent = 'Remove Background';
+            btn.classList.remove('processing');
+        } else if (e.key === 'Escape') {
+            this.cancelBackgroundRemoval(originalData, mouseDownHandler, mouseMoveHandler, mouseUpHandler, keyHandler, contextHandler);
+            btn.textContent = 'Remove Background';
+            btn.classList.remove('processing');
+        }
+    };
+    
+    // Prevent right-click context menu
+    const contextHandler = (e) => {
+        e.preventDefault();
+    };
+    
+    // Add event listeners
+    this.canvas.addEventListener('mousedown', mouseDownHandler);
+    this.canvas.addEventListener('mousemove', mouseMoveHandler);
+    this.canvas.addEventListener('mouseup', mouseUpHandler);
+    this.canvas.addEventListener('contextmenu', contextHandler);
+    document.addEventListener('keydown', keyHandler);
+    this.canvas.style.cursor = 'crosshair';
+}
+
+brushSelect(centerX, centerY, data, targetColor, selectionMask) {
+    const brushSize = Math.max(5, parseInt(document.getElementById('brushSize').value));
+    const tolerance = parseInt(document.getElementById('tolerance').value);
+    
+    for (let y = centerY - brushSize; y <= centerY + brushSize; y++) {
+        for (let x = centerX - brushSize; x <= centerX + brushSize; x++) {
+            if (x >= 0 && x < this.canvas.width && y >= 0 && y < this.canvas.height) {
+                const distance = Math.sqrt(Math.pow(x - centerX, 2) + Math.pow(y - centerY, 2));
+                if (distance <= brushSize) {
+                    const pixelIndex = y * this.canvas.width + x;
+                    selectionMask[pixelIndex] = true;
+                }
+            }
+        }
+    }
+}
+
+brushUnselect(centerX, centerY, selectionMask) {
+    const brushSize = Math.max(5, parseInt(document.getElementById('brushSize').value));
+    
+    for (let y = centerY - brushSize; y <= centerY + brushSize; y++) {
+        for (let x = centerX - brushSize; x <= centerX + brushSize; x++) {
+            if (x >= 0 && x < this.canvas.width && y >= 0 && y < this.canvas.height) {
+                const distance = Math.sqrt(Math.pow(x - centerX, 2) + Math.pow(y - centerY, 2));
+                if (distance <= brushSize) {
+                    const pixelIndex = y * this.canvas.width + x;
+                    selectionMask[pixelIndex] = false;
+                }
+            }
+        }
+    }
+}
+
+drawBrushLine(x1, y1, x2, y2, data, targetColor, selectionMask, isUnselecting) {
+    const dx = Math.abs(x2 - x1);
+    const dy = Math.abs(y2 - y1);
+    const steps = Math.max(dx, dy);
+    
+    for (let i = 0; i <= steps; i++) {
+        const x = Math.round(x1 + (x2 - x1) * (i / steps));
+        const y = Math.round(y1 + (y2 - y1) * (i / steps));
+        
+        if (isUnselecting) {
+            this.brushUnselect(x, y, selectionMask);
+        } else {
+            this.brushSelect(x, y, data, targetColor, selectionMask);
+        }
+    }
+}
+
+selectSimilarColors(data, targetColor, selectionMask) {
+    const tolerance = parseInt(document.getElementById('tolerance').value);
+    
+    for (let i = 0; i < data.length; i += 4) {
+        const pixelIndex = i / 4;
+        const r = data[i];
+        const g = data[i + 1];
+        const b = data[i + 2];
+        
+        const distance = Math.sqrt(
+            Math.pow(r - targetColor.r, 2) + 
+            Math.pow(g - targetColor.g, 2) + 
+            Math.pow(b - targetColor.b, 2)
+        );
+        
+        if (distance < tolerance * 2) {
+            selectionMask[pixelIndex] = true;
+        }
+    }
+}
+
+updateSelectionPreview(originalData, selectionMask) {
+    const previewData = new Uint8ClampedArray(originalData.data);
+    
+    for (let i = 0; i < selectionMask.length; i++) {
+        if (selectionMask[i]) {
+            const dataIndex = i * 4;
+            // Highlight selected areas in bright blue
+            previewData[dataIndex] = 50;      // Red
+            previewData[dataIndex + 1] = 150; // Green  
+            previewData[dataIndex + 2] = 255; // Blue
+        }
+    }
+    
+    const previewImageData = new ImageData(previewData, this.canvas.width, this.canvas.height);
+    this.ctx.putImageData(previewImageData, 0, 0);
+}
+
+confirmBackgroundRemoval(originalData, selectionMask, clickHandler, mouseMoveHandler, mouseUpHandler, keyHandler, contextHandler) {
+    // Apply actual removal
+    const finalData = new Uint8ClampedArray(originalData.data);
+    
+    for (let i = 0; i < selectionMask.length; i++) {
+        if (selectionMask[i]) {
+            const dataIndex = i * 4;
+            finalData[dataIndex + 3] = 0; // Make transparent
+        }
+    }
+    
+    const finalImageData = new ImageData(finalData, this.canvas.width, this.canvas.height);
+    this.ctx.putImageData(finalImageData, 0, 0);
+    this.originalImageData = finalImageData;
+    this.saveToHistory();
+    
+    this.cleanupBackgroundRemoval(clickHandler, mouseMoveHandler, mouseUpHandler, keyHandler, contextHandler);
+}
+
+cancelBackgroundRemoval(originalData, clickHandler, mouseMoveHandler, mouseUpHandler, keyHandler, contextHandler) {
+    // Restore original image
+    this.ctx.putImageData(originalData, 0, 0);
+    this.cleanupBackgroundRemoval(clickHandler, mouseMoveHandler, mouseUpHandler, keyHandler, contextHandler);
+}
+
+cleanupBackgroundRemoval(clickHandler, mouseMoveHandler, mouseUpHandler, keyHandler, contextHandler) {
+    // Remove all event listeners
+    this.canvas.removeEventListener('mousedown', clickHandler);
+    this.canvas.removeEventListener('mousemove', mouseMoveHandler);
+    this.canvas.removeEventListener('mouseup', mouseUpHandler);
+    this.canvas.removeEventListener('contextmenu', contextHandler);
+    document.removeEventListener('keydown', keyHandler);
+    this.canvas.style.cursor = 'default';
+}
+    addText() {
+        const text = prompt('Enter text to add:');
+        if (!text) return;
+        
+        const fontSize = prompt('Enter font size (default: 24):', '24') || '24';
+        const color = document.getElementById('drawColor').value;
+        
+        this.ctx.font = `${fontSize}px Arial`;
+        this.ctx.fillStyle = color;
+        this.ctx.textAlign = 'center';
+        this.ctx.fillText(text, this.canvas.width / 2, this.canvas.height / 2);
+        
+        this.saveToHistory();
+    }
+
+    applyAdvancedFilter(filterType) {
+        if (!this.originalImageData) return;
+        
+        const imageData = this.ctx.getImageData(0, 0, this.canvas.width, this.canvas.height);
+        const data = imageData.data;
+        
+        switch(filterType) {
+            case 'hdr':
+                this.applyHDREffect(data);
+                break;
+            case 'glitch':
+                this.applyGlitchEffect(data);
+                break;
+            case 'pixelate':
+                this.applyPixelateEffect(data);
+                break;
+        }
+        
+        this.ctx.putImageData(imageData, 0, 0);
+    }
+
+    applyHDREffect(data) {
+        for (let i = 0; i < data.length; i += 4) {
+            for (let c = 0; c < 3; c++) {
+                let value = data[i + c] / 255;
+                value = value / (value + 0.5);
+                data[i + c] = Math.min(255, value * 255 * 1.2);
+            }
+        }
+    }
+
+    applyGlitchEffect(data) {
+        const width = this.canvas.width;
+        for (let y = 0; y < this.canvas.height; y += 20) {
+            if (Math.random() > 0.7) {
+                const shift = Math.floor(Math.random() * 20) - 10;
+                for (let x = 0; x < width; x++) {
+                    const sourceX = Math.max(0, Math.min(width - 1, x + shift));
+                    const sourceIndex = (y * width + sourceX) * 4;
+                    const targetIndex = (y * width + x) * 4;
+                    
+                    data[targetIndex] = data[sourceIndex] + Math.random() * 30;
+                    data[targetIndex + 1] = data[sourceIndex + 1];
+                    data[targetIndex + 2] = data[sourceIndex + 2] + Math.random() * 30;
+                }
+            }
+        }
+    }
+
+    applyPixelateEffect(data) {
+        const blockSize = 8;
+        const width = this.canvas.width;
+        const height = this.canvas.height;
+        
+        for (let y = 0; y < height; y += blockSize) {
+            for (let x = 0; x < width; x += blockSize) {
+                let r = 0, g = 0, b = 0, count = 0;
+                
+                // Calculate average color for block
+                for (let by = 0; by < blockSize && y + by < height; by++) {
+                    for (let bx = 0; bx < blockSize && x + bx < width; bx++) {
+                        const index = ((y + by) * width + (x + bx)) * 4;
+                        r += data[index];
+                        g += data[index + 1];
+                        b += data[index + 2];
+                        count++;
+                    }
+                }
+                
+                r = Math.floor(r / count);
+                g = Math.floor(g / count);
+                b = Math.floor(b / count);
+                
+                // Apply average color to entire block
+                for (let by = 0; by < blockSize && y + by < height; by++) {
+                    for (let bx = 0; bx < blockSize && x + bx < width; bx++) {
+                        const index = ((y + by) * width + (x + bx)) * 4;
+                        data[index] = r;
+                        data[index + 1] = g;
+                        data[index + 2] = b;
+                    }
+                }
+            }
+        }
+    }
+
+    applySharpen() {
+        if (!this.originalImageData) return;
+        
+        const btn = document.getElementById('sharpenBtn');
+        btn.textContent = 'Processing...';
+        btn.classList.add('processing');
+        
+        setTimeout(() => {
+            const imageData = this.ctx.getImageData(0, 0, this.canvas.width, this.canvas.height);
+            const data = imageData.data;
+            const width = this.canvas.width;
+            const height = this.canvas.height;
+            
+            // Sharpening kernel
+            const kernel = [
+                [0, -1, 0],
+                [-1, 5, -1],
+                [0, -1, 0]
+            ];
+            
+            const output = new Uint8ClampedArray(data);
+            
+            for (let y = 1; y < height - 1; y++) {
+                for (let x = 1; x < width - 1; x++) {
+                    for (let c = 0; c < 3; c++) { // RGB channels
+                        let sum = 0;
+                        for (let ky = 0; ky < 3; ky++) {
+                            for (let kx = 0; kx < 3; kx++) {
+                                const pixelIndex = ((y + ky - 1) * width + (x + kx - 1)) * 4 + c;
+                                sum += data[pixelIndex] * kernel[ky][kx];
+                            }
+                        }
+                        const outputIndex = (y * width + x) * 4 + c;
+                        output[outputIndex] = Math.max(0, Math.min(255, sum));
+                    }
+                }
+            }
+            
+            const newImageData = new ImageData(output, width, height);
+            this.ctx.putImageData(newImageData, 0, 0);
+            this.originalImageData = newImageData;
+            this.applyFilters();
+            this.saveToHistory();
+            
+            btn.textContent = 'Sharpen';
+            btn.classList.remove('processing');
+        }, 100);
+    }
+
+    applyDenoise() {
+        if (!this.originalImageData) return;
+        
+        const btn = document.getElementById('denoiseBtn');
+        btn.textContent = 'Processing...';
+        btn.classList.add('processing');
+        
+        setTimeout(() => {
+            const imageData = this.ctx.getImageData(0, 0, this.canvas.width, this.canvas.height);
+            const data = imageData.data;
+            const width = this.canvas.width;
+            const height = this.canvas.height;
+            const output = new Uint8ClampedArray(data);
+            
+            // Simple bilateral filter for noise reduction
+            const radius = 2;
+            
+            for (let y = radius; y < height - radius; y++) {
+                for (let x = radius; x < width - radius; x++) {
+                    for (let c = 0; c < 3; c++) {
+                        let weightSum = 0;
+                        let colorSum = 0;
+                        const centerIndex = (y * width + x) * 4 + c;
+                        const centerValue = data[centerIndex];
+                        
+                        for (let dy = -radius; dy <= radius; dy++) {
+                            for (let dx = -radius; dx <= radius; dx++) {
+                                const pixelIndex = ((y + dy) * width + (x + dx)) * 4 + c;
+                                const pixelValue = data[pixelIndex];
+                                
+                                // Spatial weight
+                                const spatialWeight = Math.exp(-(dx * dx + dy * dy) / (2 * radius * radius));
+                                
+                                // Color similarity weight
+                                const colorDiff = Math.abs(pixelValue - centerValue);
+                                const colorWeight = Math.exp(-(colorDiff * colorDiff) / (2 * 30 * 30));
+                                
+                                const weight = spatialWeight * colorWeight;
+                                weightSum += weight;
+                                colorSum += pixelValue * weight;
+                            }
+                        }
+                        
+                        output[centerIndex] = colorSum / weightSum;
+                    }
+                }
+            }
+            
+            const newImageData = new ImageData(output, width, height);
+            this.ctx.putImageData(newImageData, 0, 0);
+            this.originalImageData = newImageData;
+            this.applyFilters();
+            this.saveToHistory();
+            
+            btn.textContent = 'Reduce Noise';
+            btn.classList.remove('processing');
+        }, 100);
+    }
+
+    autoEnhance() {
+        if (!this.originalImageData) return;
+        
+        const btn = document.getElementById('enhanceBtn');
+        btn.textContent = 'Processing...';
+        btn.classList.add('processing');
+        
+        setTimeout(() => {
+            // Auto-enhance by analyzing histogram and adjusting
+            const imageData = this.ctx.getImageData(0, 0, this.canvas.width, this.canvas.height);
+            const data = imageData.data;
+            
+            // Calculate histogram
+            const histogram = new Array(256).fill(0);
+            for (let i = 0; i < data.length; i += 4) {
+                const gray = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
+                histogram[gray]++;
+            }
+            
+            // Find min and max values for contrast stretching
+            let min = 255, max = 0;
+            for (let i = 0; i < 256; i++) {
+                if (histogram[i] > 0) {
+                    if (i < min) min = i;
+                    if (i > max) max = i;
+                }
+            }
+            
+            // Apply auto-enhancement
+            for (let i = 0; i < data.length; i += 4) {
+                for (let c = 0; c < 3; c++) {
+                    // Contrast stretching
+                    let value = data[i + c];
+                    value = ((value - min) / (max - min)) * 255;
+                    
+                    // Slight saturation boost
+                    const gray = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+                    value = gray + (value - gray) * 1.2;
+                    
+                    data[i + c] = Math.max(0, Math.min(255, value));
+                }
+            }
+            
+            this.ctx.putImageData(imageData, 0, 0);
+            this.originalImageData = imageData;
+            this.applyFilters();
+            this.saveToHistory();
+            
+            btn.textContent = 'Auto Enhance';
+            btn.classList.remove('processing');
+        }, 100);
+    }
+
+    upscaleImage() {
+        if (!this.originalImageData) return;
+        
+        const btn = document.getElementById('upscaleBtn');
+        btn.textContent = 'Processing...';
+        btn.classList.add('processing');
+        
+        setTimeout(() => {
+            const currentWidth = this.canvas.width;
+            const currentHeight = this.canvas.height;
+            const newWidth = currentWidth * 2;
+            const newHeight = currentHeight * 2;
+            
+            // Create temporary canvas with current image
+            const tempCanvas = document.createElement('canvas');
+            const tempCtx = tempCanvas.getContext('2d');
+            tempCanvas.width = currentWidth;
+            tempCanvas.height = currentHeight;
+            tempCtx.putImageData(this.originalImageData, 0, 0);
+            
+            // Resize main canvas
+            this.canvas.width = newWidth;
+            this.canvas.height = newHeight;
+            
+            // Use bicubic-like interpolation for better quality
+            this.ctx.imageSmoothingEnabled = true;
+            this.ctx.imageSmoothingQuality = 'high';
+            this.ctx.drawImage(tempCanvas, 0, 0, newWidth, newHeight);
+            
+            // Apply additional sharpening after upscaling
+            this.applyPostUpscaleSharpening();
+            
+            this.originalImageData = this.ctx.getImageData(0, 0, newWidth, newHeight);
+            this.applyFilters();
+            this.saveToHistory();
+            
+            // Update image info
+            document.getElementById('imageDimensions').textContent = `${newWidth} × ${newHeight}`;
+            
+            btn.textContent = 'Upscale 2x';
+            btn.classList.remove('processing');
+        }, 100);
+    }
+
+    applyPostUpscaleSharpening() {
+        const imageData = this.ctx.getImageData(0, 0, this.canvas.width, this.canvas.height);
+        const data = imageData.data;
+        const width = this.canvas.width;
+        const height = this.canvas.height;
+        
+        // Mild sharpening kernel for post-upscale enhancement
+        const kernel = [
+            [0, -0.5, 0],
+            [-0.5, 3, -0.5],
+            [0, -0.5, 0]
+        ];
+        
+        const output = new Uint8ClampedArray(data);
+        
+        for (let y = 1; y < height - 1; y++) {
+            for (let x = 1; x < width - 1; x++) {
+                for (let c = 0; c < 3; c++) {
+                    let sum = 0;
+                    for (let ky = 0; ky < 3; ky++) {
+                        for (let kx = 0; kx < 3; kx++) {
+                            const pixelIndex = ((y + ky - 1) * width + (x + kx - 1)) * 4 + c;
+                            sum += data[pixelIndex] * kernel[ky][kx];
+                        }
+                    }
+                    const outputIndex = (y * width + x) * 4 + c;
+                    output[outputIndex] = Math.max(0, Math.min(255, sum));
+                }
+            }
+        }
+        
+        const newImageData = new ImageData(output, width, height);
+        this.ctx.putImageData(newImageData, 0, 0);
+    }
+
+    rotateImage(degrees) {
+        if (!this.originalImageData) return;
+
+        this.transform.rotation = (this.transform.rotation + degrees) % 360;
+        this.applyTransforms();
+        this.saveToHistory();
+    }
+
+    flipImage(direction) {
+        if (!this.originalImageData) return;
+
+        if (direction === 'horizontal') {
+            this.transform.flipH = !this.transform.flipH;
+        } else {
+            this.transform.flipV = !this.transform.flipV;
+        }
+        
+        this.applyTransforms();
+        this.saveToHistory();
+    }
+
+    applyTransforms() {
+        if (!this.originalImageData) return;
+
+        const { width, height } = this.canvas;
+        const tempCanvas = document.createElement('canvas');
+        const tempCtx = tempCanvas.getContext('2d');
+        
+        tempCanvas.width = width;
+        tempCanvas.height = height;
+        tempCtx.putImageData(this.originalImageData, 0, 0);
+
+        this.ctx.clearRect(0, 0, width, height);
+        this.ctx.save();
+
+        // Apply transformations
+        this.ctx.translate(width / 2, height / 2);
+        
+        if (this.transform.rotation !== 0) {
+            this.ctx.rotate((this.transform.rotation * Math.PI) / 180);
+        }
+        
+        const scaleX = this.transform.flipH ? -1 : 1;
+        const scaleY = this.transform.flipV ? -1 : 1;
+        this.ctx.scale(scaleX, scaleY);
+
+        this.ctx.drawImage(tempCanvas, -width / 2, -height / 2);
+        this.ctx.restore();
+
+        // Update original data for further operations
+        this.originalImageData = this.ctx.getImageData(0, 0, width, height);
+        this.applyFilters();
+    }
+
+    saveToHistory() {
+        if (!this.originalImageData) return;
+
+        // Remove any future history if we're not at the end
+        this.history = this.history.slice(0, this.historyIndex + 1);
+        
+        // Add current state
+        this.history.push({
+            imageData: this.ctx.getImageData(0, 0, this.canvas.width, this.canvas.height),
+            filters: { ...this.filters },
+            transform: { ...this.transform }
+        });
+        
+        this.historyIndex = this.history.length - 1;
+
+        // Limit history size
+        if (this.history.length > 20) {
+            this.history.shift();
+            this.historyIndex--;
+        }
+    }
+
+    undo() {
+        if (this.historyIndex > 0) {
+            this.historyIndex--;
+            const state = this.history[this.historyIndex];
+            
+            this.ctx.putImageData(state.imageData, 0, 0);
+            this.filters = { ...state.filters };
+            this.transform = { ...state.transform };
+            this.originalImageData = state.imageData;
+            
+            this.updateUI();
+            this.applyFilters();
+        }
+    }
+
+    updateUI() {
+        // Update sliders
+        document.getElementById('brightness').value = this.filters.brightness;
+        document.getElementById('brightnessValue').textContent = this.filters.brightness;
+        document.getElementById('contrast').value = this.filters.contrast;
+        document.getElementById('contrastValue').textContent = this.filters.contrast;
+        document.getElementById('saturation').value = this.filters.saturation;
+        document.getElementById('saturationValue').textContent = this.filters.saturation;
+        document.getElementById('hue').value = this.filters.hue;
+        document.getElementById('hueValue').textContent = this.filters.hue;
+
+        // Update filter buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            const filter = btn.dataset.filter;
+            btn.classList.toggle('active', this.filters[filter]);
+        });
+    }
+
+    resetAll() {
+        if (!this.originalImageData) return;
+
+        // Reset all filters and transforms
+        this.filters = {
+            brightness: 0,
+            contrast: 0,
+            saturation: 0,
+            hue: 0,
+            sharpness: 0,
+            grayscale: false,
+            sepia: false,
+            blur: false,
+            vintage: false,
+            cold: false,
+            warm: false,
+            hdr: false,
+            glitch: false,
+            pixelate: false,
+            mosaic: false,
+            bokeh: false,
+            beautify: false,
+            customLut: null
+        };
+        
+        this.transform = {
+            rotation: 0,
+            flipH: false,
+            flipV: false
+        };
+
+        // Get the very first history state
+        if (this.history.length > 0) {
+            const originalState = this.history[0];
+            this.ctx.putImageData(originalState.imageData, 0, 0);
+            this.originalImageData = originalState.imageData;
+        }
+
+        this.canvas.style.filter = '';
+        this.updateUI();
+        this.saveToHistory();
+    }
+
+    downloadImage() {
+        if (!this.originalImageData) {
+            alert('No image to download. Please upload an image first.');
+            return;
+        }
+
+        // Create a temporary canvas with filters applied
+        const tempCanvas = document.createElement('canvas');
+        const tempCtx = tempCanvas.getContext('2d');
+        tempCanvas.width = this.canvas.width;
+        tempCanvas.height = this.canvas.height;
+
+        // Apply current canvas content
+        tempCtx.drawImage(this.canvas, 0, 0);
+
+        // Download
+        const link = document.createElement('a');
+        link.download = 'edited-image.png';
+        link.href = tempCanvas.toDataURL();
+        link.click();
+    }
+
+    showImageInfo(file, img) {
+        document.getElementById('imageDimensions').textContent = `${img.naturalWidth} × ${img.naturalHeight}`;
+        document.getElementById('imageSize').textContent = this.formatFileSize(file.size);
+        document.getElementById('imageFormat').textContent = file.type.split('/')[1].toUpperCase();
+    }
+
+    formatFileSize(bytes) {
+        if (bytes === 0) return '0 Bytes';
+        const k = 1024;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+    toggleCropMode() {
+    this.cropMode = !this.cropMode;
+    const btn = document.getElementById('cropBtn');
+    const applyBtn = document.getElementById('applyCropBtn');
+    
+    if (this.cropMode) {
+        btn.textContent = 'Cancel Crop';
+        btn.classList.add('active');
+        applyBtn.style.display = 'block';
+        this.canvas.style.cursor = 'crosshair';
+    } else {
+        btn.textContent = 'Enable Crop';
+        btn.classList.remove('active');
+        applyBtn.style.display = 'none';
+        this.canvas.style.cursor = 'default';
+        this.cropRect = null;
+    }
+}
+
+setDrawingTool(tool) {
+    this.currentTool = tool;
+    this.drawingMode = true;
+    
+    // Update UI to show active tool
+    document.querySelectorAll('.tool-group button').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    
+    if (tool === 'brush') {
+        document.getElementById('brushBtn').classList.add('active');
+        this.canvas.style.cursor = 'crosshair';
+    } else if (tool === 'redEye') {
+        document.getElementById('redEyeBtn').classList.add('active');
+        this.canvas.style.cursor = 'pointer';
+    } else if (tool === 'cloneStamp') {
+        document.getElementById('cloneStampBtn').classList.add('active');
+        this.canvas.style.cursor = 'copy';
+    }
+}
+
+handleMouseDown(e) {
+    if (!this.originalImageData) return;
+    
+    const rect = this.canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    if (this.cropMode) {
+        this.startCrop(x, y);
+    } else if (this.drawingMode && this.currentTool === 'brush') {
+        this.isDrawing = true;
+        this.lastX = x;
+        this.lastY = y;
+    } else if (this.currentTool === 'redEye') {
+        this.removeRedEye(x, y);
+    }
+}
+
+handleMouseMove(e) {
+    if (!this.isDrawing || !this.drawingMode) return;
+    
+    const rect = this.canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    if (this.currentTool === 'brush') {
+        this.drawBrush(this.lastX, this.lastY, x, y);
+        this.lastX = x;
+        this.lastY = y;
+    }
+}
+
+handleMouseUp() {
+    this.isDrawing = false;
+    if (this.drawingMode) {
+        this.saveToHistory();
+    }
+}
+
+drawBrush(x1, y1, x2, y2) {
+    const brushSize = document.getElementById('brushSize').value;
+    const color = document.getElementById('drawColor').value;
+    
+    this.ctx.globalCompositeOperation = 'source-over';
+    this.ctx.strokeStyle = color;
+    this.ctx.lineWidth = brushSize;
+    this.ctx.lineCap = 'round';
+    this.ctx.lineJoin = 'round';
+    
+    this.ctx.beginPath();
+    this.ctx.moveTo(x1, y1);
+    this.ctx.lineTo(x2, y2);
+    this.ctx.stroke();
+}
+
+
+addText() {
+    const text = prompt('Enter text to add:');
+    if (!text) return;
+    
+    const fontSize = prompt('Enter font size (default: 24):', '24') || '24';
+    const color = document.getElementById('drawColor').value;
+    
+    this.ctx.font = `${fontSize}px Arial`;
+    this.ctx.fillStyle = color;
+    this.ctx.textAlign = 'center';
+    this.ctx.fillText(text, this.canvas.width / 2, this.canvas.height / 2);
+    
+    this.saveToHistory();
+}
+}
+
+// Initialize the image editor when the page loads
+document.addEventListener('DOMContentLoaded', () => {
+    new ImageEditor();
+});
+
+// Add some nice hover effects
+document.addEventListener('DOMContentLoaded', () => {
+    const buttons = document.querySelectorAll('.btn');
+    buttons.forEach(btn => {
+        btn.addEventListener('mouseenter', () => {
+            btn.style.transform = 'translateY(-2px)';
+        });
+        
+        btn.addEventListener('mouseleave', () => {
+            btn.style.transform = 'translateY(0)';
+        });
+    });
+});
+
+
+</script>
